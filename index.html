@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Vision Gallery - Modern, responsive photography gallery with advanced filtering, lightbox, and dark mode support." />
+  <meta name="keywords" content="gallery, photography, responsive, modern design" />
+  <meta name="author" content="Your Name" />
+  <meta property="og:title" content="Vision Gallery - Modern Responsive Photography Gallery" />
+  <meta property="og:description" content="Explore stunning photography collections with advanced features and elegant design." />
+  <title>Vision Gallery | Modern Responsive Photography Gallery</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+</head>
+
+<body>
+  <!-- ============================================
+       LOADING SPINNER - Shows during initial load
+       ============================================ -->
+  <div class="loading-spinner" id="loadingSpinner">
+    <div class="spinner-container">
+      <div class="spinner-circle"></div>
+      <p class="spinner-text">Loading Gallery...</p>
+    </div>
+  </div>
+
+  <!-- ============================================
+       HEADER & NAVIGATION
+       ============================================ -->
+  <header class="site-header" role="banner">
+    <nav class="navbar" aria-label="Main navigation">
+      <!-- Logo / Brand -->
+      <div class="navbar-brand">
+        <a href="#home" class="logo" aria-label="Vision Gallery - Go to home">
+          <span class="logo-icon">📷</span>
+          <span class="logo-text">Vision Gallery</span>
+        </a>
+      </div>
+
+      <!-- Navigation Links -->
+      <ul class="navbar-links">
+        <li><a href="#home" class="nav-link">Home</a></li>
+        <li><a href="#gallery" class="nav-link">Gallery</a></li>
+        <li><a href="#categories" class="nav-link">Categories</a></li>
+        <li><a href="#about" class="nav-link">About</a></li>
+        <li><a href="#contact" class="nav-link">Contact</a></li>
+      </ul>
+
+      <!-- Action Buttons -->
+      <div class="navbar-actions">
+        <button class="btn-icon dark-mode-toggle" aria-label="Toggle dark mode" title="Toggle dark mode">
+          <span class="theme-icon">🌙</span>
+        </button>
+        <button class="btn-icon search-toggle" aria-label="Toggle search" title="Search images">
+          <span class="search-icon">🔍</span>
+        </button>
+        <div class="auth-area" id="authArea">
+  <button class="btn-icon auth-trigger" id="authTriggerBtn" aria-haspopup="true" aria-expanded="false" title="Login / Sign Up">
+    <span class="auth-icon" id="authTriggerIcon">👤</span>
+    <span class="auth-trigger-text" id="authTriggerText">Login</span>
+  </button>
+  <div class="user-menu hidden" id="userMenu" role="menu">
+    <p class="user-menu-name" id="userMenuName">—</p>
+    <button class="user-menu-item" id="myGalleryMenuBtn" role="menuitem">🖼️ My Gallery</button>
+    <button class="user-menu-item" id="addImageMenuBtn" role="menuitem">➕ Add Image</button>
+    <button class="user-menu-item user-menu-logout" id="logoutBtn" role="menuitem">🚪 Log Out</button>
+  </div>
+</div>
+        <button class="btn-icon menu-toggle" aria-label="Toggle navigation menu" aria-expanded="false">
+          <span class="hamburger">☰</span>
+        </button>
+      </div>
+    </nav>
+
+    <!-- Mobile Menu -->
+    <div class="mobile-menu hidden" id="mobileMenu">
+      <ul class="mobile-nav-links">
+        <li><a href="#home" class="mobile-nav-link">Home</a></li>
+        <li><a href="#gallery" class="mobile-nav-link">Gallery</a></li>
+        <li><a href="#categories" class="mobile-nav-link">Categories</a></li>
+        <li><a href="#about" class="mobile-nav-link">About</a></li>
+        <li><a href="#contact" class="mobile-nav-link">Contact</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <!-- ============================================
+       SEARCH MODAL
+       ============================================ -->
+  <div class="search-modal hidden" id="searchModal" role="dialog" aria-labelledby="searchTitle">
+    <div class="search-modal-content">
+      <div class="search-header">
+        <h2 id="searchTitle">Search Gallery</h2>
+        <button class="search-close" aria-label="Close search">&times;</button>
+      </div>
+      <input type="text" id="searchInput" class="search-input" placeholder="Search by title, category, or location..." />
+      <div class="search-results" id="searchResults"></div>
+    </div>
+  </div>
+
+  <!-- ============================================
+       LOGIN / SIGN UP MODAL
+       ============================================ -->
+  <div class="auth-modal hidden" id="authModal" role="dialog" aria-modal="true" aria-labelledby="authModalTitle">
+    <div class="auth-modal-overlay" id="authModalOverlay"></div>
+    <div class="auth-modal-content">
+      <button class="auth-modal-close" id="authModalClose" aria-label="Close">&times;</button>
+      <div class="auth-modal-brand">
+        <span class="logo-icon">📷</span>
+        <h2 id="authModalTitle">Welcome to Vision Gallery</h2>
+        <p class="auth-modal-subtitle">Log in or create an account to start your own personal gallery.</p>
+      </div>
+
+      <div class="auth-tabs" role="tablist" aria-label="Authentication options">
+        <button class="auth-tab is-active" id="authTabLogin" data-auth-mode="login" type="button" role="tab">Login</button>
+        <button class="auth-tab" id="authTabSignup" data-auth-mode="signup" type="button" role="tab">Sign Up</button>
+      </div>
+
+      <form class="auth-form" id="loginForm">
+        <label class="auth-label" for="loginEmail">Email</label>
+        <input class="auth-input" type="email" id="loginEmail" placeholder="you@example.com" required />
+
+        <label class="auth-label" for="loginPassword">Password</label>
+        <input class="auth-input" type="password" id="loginPassword" placeholder="Password" required />
+
+        <p class="auth-status" id="loginStatus" aria-live="polite"></p>
+        <button class="btn btn-primary auth-submit" type="submit">Log In</button>
+      </form>
+
+      <form class="auth-form hidden" id="signupForm">
+        <label class="auth-label" for="signupName">Full name</label>
+        <input class="auth-input" type="text" id="signupName" placeholder="Your name" required />
+
+        <label class="auth-label" for="signupEmail">Email</label>
+        <input class="auth-input" type="email" id="signupEmail" placeholder="you@example.com" required />
+
+        <label class="auth-label" for="signupPassword">Password</label>
+        <input class="auth-input" type="password" id="signupPassword" placeholder="At least 4 characters" minlength="4" required />
+
+        <p class="auth-status" id="signupStatus" aria-live="polite"></p>
+        <button class="btn btn-primary auth-submit" type="submit">Create Account</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ============================================
+       ADD IMAGE MODAL (personal gallery upload)
+       ============================================ -->
+  <div class="upload-modal hidden" id="uploadModal" role="dialog" aria-modal="true" aria-labelledby="uploadModalTitle">
+    <div class="upload-modal-overlay" id="uploadModalOverlay"></div>
+    <div class="upload-modal-content">
+      <button class="auth-modal-close" id="uploadModalClose" aria-label="Close">&times;</button>
+      <h2 id="uploadModalTitle">Add Image to My Gallery</h2>
+      <p class="auth-modal-subtitle">The image and its details are saved to your personal gallery.</p>
+
+      <form class="auth-form" id="uploadForm">
+        <label class="auth-label" for="uploadFile">Choose an image</label>
+        <input class="auth-input" type="file" id="uploadFile" accept="image/*" required />
+        <img class="upload-preview hidden" id="uploadPreview" alt="Selected image preview" />
+
+        <label class="auth-label" for="uploadTitle">Title</label>
+        <input class="auth-input" type="text" id="uploadTitle" placeholder="Give your image a title" required />
+
+        <label class="auth-label" for="uploadLocation">Location <span class="auth-optional">(optional)</span></label>
+        <input class="auth-input" type="text" id="uploadLocation" placeholder="Where was this taken?" />
+
+        <label class="auth-label" for="uploadDescription">Description <span class="auth-optional">(optional)</span></label>
+        <textarea class="auth-input" id="uploadDescription" rows="3" placeholder="Say something about this image"></textarea>
+
+        <p class="auth-status" id="uploadStatus" aria-live="polite"></p>
+        <button class="btn btn-primary auth-submit" type="submit">Add to Gallery</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ============================================
+       MAIN CONTENT
+       ============================================ -->
+  <main id="home" role="main">
+    <!-- HERO SECTION -->
+    <section class="hero" id="hero" role="region" aria-label="Hero section">
+      <div class="hero-background">
+        <div class="hero-image" style="background-image: url('https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=1200&h=600&fit=crop')"></div>
+        <div class="hero-overlay"></div>
+      </div>
+
+      <div class="hero-content">
+        <div class="hero-text">
+          <h1 class="hero-title">Explore the Beauty of Photography</h1>
+          <p class="hero-subtitle">Discover stunning collections from Nature, Wildlife, Architecture, Travel, Food, Technology, and more.</p>
+          
+          <div class="hero-actions">
+            <button class="btn btn-primary" onclick="document.getElementById('gallery').scrollIntoView({ behavior: 'smooth' })">
+              Explore Gallery
+            </button>
+            <button class="btn btn-secondary" onclick="document.getElementById('about').scrollIntoView({ behavior: 'smooth' })">
+              Learn More
+            </button>
+          </div>
+        </div>
+
+        <div class="hero-stats">
+          <div class="stat">
+            <h3>60+</h3>
+            <p>Images</p>
+          </div>
+          <div class="stat">
+            <h3>6</h3>
+            <p>Categories</p>
+          </div>
+          <div class="stat">
+            <h3>100%</h3>
+            <p>Responsive</p>
+          </div>
+          <div class="stat">
+            <h3>∞</h3>
+            <p>Lightbox</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-scroll-indicator">
+        <span>Scroll to explore</span>
+        <svg class="scroll-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+          <path d="M12 5v14M5 12l7 7 7-7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+    </section>
+
+    <!-- SEARCH SECTION -->
+    <section class="search-section">
+      <div class="container">
+        <div class="search-bar">
+          <input type="text" id="quickSearchInput" class="search-box" placeholder="🔍 Search images by title or category..." autocomplete="off" />
+          <button class="search-btn" aria-label="Search">Search</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- CATEGORIES SECTION -->
+    <section class="categories-section" id="categories">
+      <div class="container">
+        <h2 class="section-title">Filter by Category</h2>
+        <div class="categories-grid">
+          <button class="category-btn active" data-category="All">All</button>
+          <button class="category-btn" data-category="Nature">Nature</button>
+          <button class="category-btn" data-category="Wildlife">Wildlife</button>
+          <button class="category-btn" data-category="Travel">Travel</button>
+          <button class="category-btn" data-category="Architecture">Architecture</button>
+          <button class="category-btn" data-category="Technology">Technology</button>
+          <button class="category-btn" data-category="Food">Food</button>
+          <button class="category-btn" data-category="My Gallery">My Gallery</button>
+      </div>
+    </section>
+
+    <!-- GALLERY SECTION -->
+    <section class="gallery-section" id="gallery">
+      <div class="container">
+        <div class="gallery-section-header">
+  <h2 class="section-title">Image Gallery</h2>
+  <button class="btn btn-primary add-image-btn hidden" id="addImageBtn">➕ Add Image</button>
+</div>
+<div class="gallery-grid" id="galleryGrid">
+          <!-- Gallery cards will be inserted here by JavaScript -->
+        </div>
+        <div class="no-results hidden" id="noResults">
+          <p>No images found matching your criteria. Try adjusting your search or filters.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT SECTION -->
+    <section class="about-section" id="about">
+      <div class="container">
+        <div class="about-grid">
+          <div class="about-content">
+            <h2 class="section-title">About Vision Gallery</h2>
+            <div class="about-text">
+              <h3>Our Mission</h3>
+              <p>To provide a platform where photographers and photography enthusiasts can discover, share, and appreciate stunning visual content from around the world.</p>
+              
+              <h3>Our Vision</h3>
+              <p>Create an accessible, beautiful, and responsive gallery experience that inspires creativity and connects people through the power of photography.</p>
+              
+              <h3>Key Features</h3>
+              <ul class="features-list">
+  <li><span>✨</span> Modern, responsive design</li>
+  <li><span>🔍</span> Advanced search and filtering</li>
+  <li><span>💫</span> Smooth animations and transitions</li>
+  <li><span>🌙</span> Dark mode support</li>
+  <li><span>❤️</span> Favorite images collection</li>
+  <li><span>⌨️</span> Keyboard navigation support</li>
+  <li><span>📱</span> Mobile optimized</li>
+  <li><span>⚡</span> Fast performance</li>
+</ul>
+            </div>
+          </div>
+          <div class="about-image">
+            
+          </div>
+        </div>
+      </div>
+    </section>  <!-- End of ABOUT SECTION -->
+
+    <!-- PHOTOGRAPHY SECTION --> 
+    <section class="photography-section" id="photography">
+      <div class="container">
+        <div class="photography-grid">
+          <div class="photography-content">
+            <h2>Stunning Photography</h2>
+            <p>Explore the beauty of nature with our curated collection of breathtaking images. From majestic mountains to serene landscapes, discover visual storytelling at its finest.</p>
+            <button class="btn btn-primary" onclick="document.getElementById('gallery').scrollIntoView({ behavior: 'smooth' })">
+              View Gallery
+            </button>
+          </div>
+
+          <div class="photography-image">
+            <div class="photography-image-placeholder">
+              <img src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=600&h=500&fit=crop" 
+                   alt="Photography" 
+                   loading="lazy" />
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT SECTION -->
+    <section class="contact-section" id="contact">
+      <div class="container">
+        <h2 class="section-title">Get in Touch</h2>
+        <div class="contact-grid">
+          <div class="contact-item">
+            <h3>Email</h3>
+            <p><a href="mailto:hello@visiongallery.com">hello@visiongallery.com</a></p>
+          </div>
+          <div class="contact-item">
+            <h3>GitHub</h3>
+            <p><a href="https://github.com" target="_blank" rel="noopener noreferrer">github.com/visiongallery</a></p>
+          </div>
+          <div class="contact-item">
+            <h3>LinkedIn</h3>
+            <p><a href="https://linkedin.com" target="_blank" rel="noopener noreferrer">linkedin.com/company/visiongallery</a></p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============================================
+       LIGHTBOX MODAL
+       ============================================ -->
+  <div class="lightbox hidden" id="lightbox" role="dialog" aria-labelledby="lightboxTitle">
+    <div class="lightbox-overlay" id="lightboxOverlay"></div>
+    <div class="lightbox-content">
+      <!-- Close Button -->
+      <button class="lightbox-close" aria-label="Close lightbox">&times;</button>
+
+      <!-- Main Image -->
+      <div class="lightbox-image-container">
+        <img id="lightboxImage" class="lightbox-image" src="" alt="" />
+      </div>
+
+      <!-- Image Details -->
+      <div class="lightbox-info">
+        <h2 id="lightboxTitle" class="lightbox-title"></h2>
+        <div class="lightbox-meta">
+          <span class="lightbox-category"></span>
+          <span class="lightbox-location"></span>
+          <span class="lightbox-photographer"></span>
+        </div>
+        <p class="lightbox-counter"><span id="imageCounter">1</span> / <span id="totalImages">0</span></p>
+      </div>
+
+      <!-- Navigation & Actions -->
+      <div class="lightbox-controls">
+        <button class="lightbox-btn lightbox-prev" aria-label="Previous image">❮ Prev</button>
+        <div class="lightbox-actions">
+          <button class="lightbox-btn-icon" id="lightboxFave" aria-label="Add to favorites" title="Add to favorites">❤️</button>
+          <button class="lightbox-btn-icon" id="lightboxDownload" aria-label="Download image" title="Download image">⬇️</button>
+          <button class="lightbox-btn-icon" id="lightboxFullscreen" aria-label="Fullscreen" title="Fullscreen">⛶</button>
+        </div>
+        <button class="lightbox-btn lightbox-next" aria-label="Next image">Next ❯</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================================
+       BACK TO TOP BUTTON
+       ============================================ -->
+  <button class="back-to-top hidden" id="backToTop" aria-label="Back to top" title="Back to top">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <path d="M12 5v14M5 12l7-7 7 7" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+  </button>
+
+  <!-- ============================================
+       FOOTER
+       ============================================ -->
+  <footer class="site-footer" role="contentinfo">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-section">
+          <h3>Vision Gallery</h3>
+          <p>A modern, responsive photography gallery platform.</p>
+        </div>
+        <div class="footer-section">
+          <h4>Quick Links</h4>
+          <ul>
+            <li><a href="#home">Home</a></li>
+            <li><a href="#gallery">Gallery</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#contact">Contact</a></li>
+          </ul>
+        </div>
+        <div class="footer-section">
+          <h4>Categories</h4>
+          <ul>
+            <li><a href="#gallery" onclick="filterByCategory('Nature')">Nature</a></li>
+            <li><a href="#gallery" onclick="filterByCategory('Wildlife')">Wildlife</a></li>
+            <li><a href="#gallery" onclick="filterByCategory('Architecture')">Architecture</a></li>
+            <li><a href="#gallery" onclick="filterByCategory('Travel')">Travel</a></li>
+          </ul>
+        </div>
+        <div class="footer-section">
+          <h4>Follow Us</h4>
+          <div class="social-links">
+            <a href="#" aria-label="Twitter">𝕏</a>
+            <a href="#" aria-label="Instagram">📷</a>
+            <a href="#" aria-label="Facebook">f</a>
+            <a href="#" aria-label="LinkedIn">in</a>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2024 Vision Gallery. All rights reserved. Built with ❤️ for photography lovers.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js" defer></script>
+  <script src="script.js" defer></script>
+  <script src="userGallery.js" defer></script>
+</body>
+</html>

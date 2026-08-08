@@ -1,0 +1,14 @@
+[
+  {
+    "name": "Nidhi",
+    "email": "nidhi@gmail.com",
+    "passwordHash": "$2a$10$WTQ74RQiV.AeTAn7ao0RtO3O.Y683ZV0LSdjhTSvtZ6KELMJXteZm",
+    "createdAt": "2026-08-08T17:53:58.003Z"
+  },
+  {
+    "name": "Neethi",
+    "email": "neethi@gmail.com",
+    "passwordHash": "$2a$10$CNKAhU3TryIVKpwB/WCdK.X8HiwwhCk7jKrZjlrckBywNCrGCskLC",
+    "createdAt": "2026-08-08T17:57:14.777Z"
+  }
+]

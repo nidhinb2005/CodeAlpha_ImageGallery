@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GalleryX | Gallery</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <!-- Navbar Section -->
+  <header class="site-header" role="banner">
+    <nav class="navbar" aria-label="Main navigation">
+      <div class="navbar-brand">
+        <a href="index.html" class="logo" aria-label="GalleryX - Go to home">
+          <span class="logo-icon">📷</span>
+          <span class="logo-text">GalleryX</span>
+        </a>
+      </div>
+
+      <ul class="navbar-links">
+        <li><a href="index.html" class="nav-link">Home</a></li>
+        <li><a href="gallery.html" class="nav-link">Gallery</a></li>
+        <li><a href="collections.html" class="nav-link">Collections</a></li>
+        <li><a href="about.html" class="nav-link">About</a></li>
+      </ul>
+
+      <div class="navbar-actions">
+        <a href="index.html" class="btn btn-primary">Sign In</a>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Gallery Page Header -->
+  <main>
+    <section class="page-hero" aria-labelledby="gallery-page-title">
+      <h1 id="gallery-page-title">Gallery Showcase</h1>
+      <p>Explore the visual collection from the home page and continue browsing the full image set.</p>
+    </section>
+
+    <!-- Gallery Grid Section -->
+    <section class="gallery-section" aria-label="Gallery showcase">
+      <div class="gallery-grid">
+        <article class="gallery-card">
+          <img src="assets/images/image-1.jpg" alt="Mountain Escape" />
+          <div class="gallery-card-content"><h3>Mountain Escape</h3><p>Nature</p></div>
+        </article>
+        <article class="gallery-card">
+          <img src="assets/images/image-2.jpg" alt="City Glow" />
+          <div class="gallery-card-content"><h3>City Glow</h3><p>Architecture</p></div>
+        </article>
+        <article class="gallery-card">
+          <img src="assets/images/image-3.jpg" alt="Golden Coast" />
+          <div class="gallery-card-content"><h3>Golden Coast</h3><p>Travel</p></div>
+        </article>
+        <article class="gallery-card">
+          <img src="assets/images/image-4.jpg" alt="Quiet Morning" />
+          <div class="gallery-card-content"><h3>Quiet Morning</h3><p>Lifestyle</p></div>
+        </article>
+        <article class="gallery-card">
+          <img src="assets/images/image-5.jpg" alt="Color Wave" />
+          <div class="gallery-card-content"><h3>Color Wave</h3><p>Abstract</p></div>
+        </article>
+        <article class="gallery-card">
+          <img src="assets/images/image-6.jpg" alt="Forest Path" />
+          <div class="gallery-card-content"><h3>Forest Path</h3><p>Nature</p></div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer Section -->
+  <footer class="site-footer">
+    <p>© 2026 GalleryX. All rights reserved.</p>
+  </footer>
+  
+  <!-- Right-side floating carousel -->
+  <div id="right-carousel" class="right-carousel" aria-label="Featured carousel" hidden>
+    <div class="rc-slide rc-active" style="background-image: url('assets/images/image-1.jpg')">
+      <div class="rc-caption"><h4>Mountain Escape</h4><p>Featured • Nature</p></div>
+    </div>
+    <div class="rc-slide" style="background-image: url('assets/images/image-2.jpg')">
+      <div class="rc-caption"><h4>City Glow</h4><p>Featured • Architecture</p></div>
+    </div>
+    <div class="rc-slide" style="background-image: url('assets/images/image-3.jpg')">
+      <div class="rc-caption"><h4>Golden Coast</h4><p>Featured • Travel</p></div>
+    </div>
+    <div class="rc-controls">
+      <button class="rc-prev" type="button" aria-label="Previous">‹</button>
+      <button class="rc-next" type="button" aria-label="Next">›</button>
+    </div>
+  </div>
+
+  <!-- Info overlay shown on page load -->
+  <div id="info-overlay" class="info-overlay" hidden>
+    <div class="info-panel">
+      <button class="info-close" type="button" aria-label="Close info">×</button>
+      <h3>Welcome to GalleryX</h3>
+      <p>Browse featured images and curated collections. Sign in to unlock full interactivity.</p>
+      <div class="info-actions"><button class="info-dismiss" type="button">Got it</button></div>
+    </div>
+  </div>
+</body>
+</html>

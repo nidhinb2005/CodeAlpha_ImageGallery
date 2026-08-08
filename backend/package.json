@@ -1,0 +1,14 @@
+{
+  "name": "imagegallery-backend",
+  "version": "1.0.0",
+  "description": "Simple backend for CodeAlpha_ImageGallery: saves users to a JSON file on disk.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.19.2",
+    "cors": "^2.8.5",
+    "bcryptjs": "^2.4.3"
+  }
+}

@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GalleryX | Collections</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <!-- Navbar Section -->
+  <header class="site-header" role="banner">
+    <nav class="navbar" aria-label="Main navigation">
+      <div class="navbar-brand">
+        <a href="index.html" class="logo" aria-label="GalleryX - Go to home">
+          <span class="logo-icon">📷</span>
+          <span class="logo-text">GalleryX</span>
+        </a>
+      </div>
+
+      <ul class="navbar-links">
+        <li><a href="index.html" class="nav-link">Home</a></li>
+        <li><a href="gallery.html" class="nav-link">Gallery</a></li>
+        <li><a href="collections.html" class="nav-link">Collections</a></li>
+        <li><a href="about.html" class="nav-link">About</a></li>
+      </ul>
+
+      <div class="navbar-actions">
+        <a href="index.html" class="btn btn-primary">Sign In</a>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Collections Intro -->
+  <main>
+    <section class="page-hero" aria-labelledby="collections-title">
+      <h1 id="collections-title">Curated Collections</h1>
+      <p>Browse the gallery by mood, travel, architecture, and lifestyle inspiration.</p>
+    </section>
+
+    <!-- Collection Cards Section -->
+    <section class="collections-section" aria-label="Collection categories">
+      <article class="collection-card">
+        <h2>Nature</h2>
+        <p>Forest, mountain, and landscape-driven imagery.</p>
+      </article>
+      <article class="collection-card">
+        <h2>Travel</h2>
+        <p>Coastal moments and destination inspiration.</p>
+      </article>
+      <article class="collection-card">
+        <h2>Architecture</h2>
+        <p>Urban silhouettes, contemporary spaces, and city aesthetics.</p>
+      </article>
+      <article class="collection-card">
+        <h2>Lifestyle</h2>
+        <p>Everyday visuals shaped by comfort and storytelling.</p>
+      </article>
+    </section>
+  </main>
+
+  <!-- Footer Section -->
+  <footer class="site-footer">
+    <p>© 2026 GalleryX. All rights reserved.</p>
+  </footer>
+
+  <!-- Right-side floating carousel -->
+  <div id="right-carousel" class="right-carousel" aria-label="Featured carousel" hidden>
+    <div class="rc-slide rc-active" style="background-image: url('assets/images/image-1.jpg')">
+      <div class="rc-caption"><h4>Mountain Escape</h4><p>Featured • Nature</p></div>
+    </div>
+    <div class="rc-slide" style="background-image: url('assets/images/image-2.jpg')">
+      <div class="rc-caption"><h4>City Glow</h4><p>Featured • Architecture</p></div>
+    </div>
+    <div class="rc-slide" style="background-image: url('assets/images/image-3.jpg')">
+      <div class="rc-caption"><h4>Golden Coast</h4><p>Featured • Travel</p></div>
+    </div>
+    <div class="rc-controls">
+      <button class="rc-prev" type="button" aria-label="Previous">‹</button>
+      <button class="rc-next" type="button" aria-label="Next">›</button>
+    </div>
+  </div>
+
+  <!-- Info overlay shown on page load -->
+  <div id="info-overlay" class="info-overlay" hidden>
+    <div class="info-panel">
+      <button class="info-close" type="button" aria-label="Close info">×</button>
+      <h3>Welcome to GalleryX</h3>
+      <p>Collections group related images — click a collection to explore related images.</p>
+      <div class="info-actions"><button class="info-dismiss" type="button">Got it</button></div>
+    </div>
+  </div>
+</body>
+</html>
