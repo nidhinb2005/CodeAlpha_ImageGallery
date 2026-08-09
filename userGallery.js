@@ -29,7 +29,7 @@ const SESSION_KEY = 'gx_session';
 const USER_IMAGES_KEY = 'gx_user_images';
 
 // The backend server started with `npm start` inside /backend
-const API_BASE = 'http://localhost:4000/api';
+const API_BASE = 'https://codealpha-imagegallery-122w.onrender.com/api';
 
 /* ------------------------------------------------------
    1. LOW-LEVEL STORAGE HELPERS
